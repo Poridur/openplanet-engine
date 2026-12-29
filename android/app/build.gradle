@@ -1,0 +1,61 @@
+// OpenPlanet Engine - Android app (see docs/ANDROID.md)
+// Copyright (c) 2026 OpenPlanet Engine contributors. ISC License, see LICENSE.
+//
+// The native code is the repository's CMake project (../../CMakeLists.txt); SDL3 is built
+// from source (OPENPLANET_SDL3_SOURCE: Gradle property -POPENPLANET_SDL3_SOURCE=... or
+// environment variable) as libSDL3.so, the engine becomes libmain.so.
+plugins {
+    id 'com.android.application'
+}
+
+def sdl3Source = project.findProperty('OPENPLANET_SDL3_SOURCE') ?: System.getenv('OPENPLANET_SDL3_SOURCE') ?: ''
+def abis = (project.findProperty('OPENPLANET_ABIS') ?: 'arm64-v8a').split(',') as List
+
+android {
+    namespace = 'org.openplanet.engine'
+    compileSdk 35
+    ndkVersion = '27.2.12479018'
+    defaultConfig {
+        applicationId 'org.openplanet.engine'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '4.90.0'
+        ndk { abiFilters(*abis) }
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_PLATFORM=android-24", "-DANDROID_STL=c++_static",
+                          "-DOPENPLANET_SDL3_SOURCE=${sdl3Source}"
+                targets 'openplanet', 'SDL3-shared'
+            }
+        }
+    }
+    signingConfigs {
+        release {
+            // optional: -POPENPLANET_KEYSTORE=... -POPENPLANET_KEYSTORE_PASSWORD=... -POPENPLANET_KEY_ALIAS=...
+            def ks = project.findProperty('OPENPLANET_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword project.findProperty('OPENPLANET_KEYSTORE_PASSWORD')
+                keyAlias project.findProperty('OPENPLANET_KEY_ALIAS')
+                keyPassword project.findProperty('OPENPLANET_KEY_PASSWORD') ?: project.findProperty('OPENPLANET_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (project.findProperty('OPENPLANET_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path '../../CMakeLists.txt'
+            version '3.31.6'
+        }
+    }
+    packagingOptions {
+        jniLibs { useLegacyPackaging = false }
+    }
+    lint { abortOnError = false }
+}

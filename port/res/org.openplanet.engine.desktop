@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=OpenPlanet Engine
+GenericName=Action game engine
+GenericName[de]=Action-Spiel-Engine
+Comment=Port of the Clonk Planet engine
+Comment[de]=Port der Clonk-Planet-Engine
+Exec=openplanet
+Icon=openplanet
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=clonk;planet;openplanet;
+StartupWMClass=org.openplanet.engine

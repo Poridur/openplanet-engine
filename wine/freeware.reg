@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\RedWolf Design\Clonk 4\General]
+"Name"="Freeware Player"
+"Code"="3400356577"
+
+[HKEY_LOCAL_MACHINE\Software\RedWolf Design\Clonk 4\General]
+"Name"="Freeware Player"
+"Code"="3400356577"

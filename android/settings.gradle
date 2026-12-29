@@ -1,0 +1,17 @@
+// OpenPlanet Engine - Android project (see docs/ANDROID.md)
+// Copyright (c) 2026 OpenPlanet Engine contributors. ISC License, see LICENSE.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'OpenPlanetEngine'
+include ':app'

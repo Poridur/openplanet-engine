@@ -1,0 +1,15 @@
+# never commit the original game data
+/game/
+/downloads/
+*.exe
+*.c4d
+*.c4s
+*.c4g
+*.c4f
+*.c4p
+.DS_Store
+/work/
+__pycache__/
+/build/
+/build-*/
+*.log
